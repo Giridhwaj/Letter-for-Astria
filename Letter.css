@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #d9afd9, #97d9e1);
+    font-family: '楷体';
+}
+
+.card {
+    width: 700px;
+    padding: 40px;
+    background-color: #f5efe6;
+    color: #334756;
+    box-shadow: 0px 0px 22px 5px rgb(237, 237, 237);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2em;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(23deg);
+    backface-visibility: hidden;
+}
+
+.card::before,
+.card::after {
+    content: '';
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    color: #b7c4cf;
+    font-size: 40px;
+    font-family: '华文行楷';
+}
+
+.card::before {
+    content: '    This is for the best girl';
+    left: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    transform-origin: left;
+    transition: 2s;
+}
+
+.card::after {
+    content: '- Astria';
+    right: -110;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    transform-origin: right;
+    transition: 2s;
+}
+
+.card:hover::before {
+    transform: rotateY(-180deg);
+}
+
+.card:hover::after {
+    transform: rotateY(180deg);
+}
+
+.content {
+    opacity: 0;
+    transition: 2s;
+}
+
+.card:hover .content {
+    opacity: 1;
+}
+
+/* Heart animation */
+@keyframes change {
+    30% { transform: rotate(45deg) scale(1.1) translateX(-70%); }
+    40% { transform: rotate(45deg) scale(1.3) translateX(-70%); }
+    45% { transform: rotate(45deg) scale(0.9) translateX(-70%)
